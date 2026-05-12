@@ -1,0 +1,21 @@
+# Build
+.build/
+DerivedData/
+*.swiftpm/
+Package.resolved
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+
+# macOS
+.DS_Store
+*.swp
+*.swo
+*~
+
+# OpenSpec (internal development)
+openspec/
+.claude/
+docs/superpowers/
