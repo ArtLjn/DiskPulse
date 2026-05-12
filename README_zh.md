@@ -31,6 +31,10 @@
   <img src="docs/screenshot-overview.png" alt="磁盘概览" width="700">
 </p>
 
+<p align="center">
+  <img src="docs/screenshot-dirty-data.png" alt="脏数据检测" width="700">
+</p>
+
 ## 工作原理
 
 ```

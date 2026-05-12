@@ -31,6 +31,10 @@
   <img src="docs/screenshot-overview.png" alt="Disk Overview" width="700">
 </p>
 
+<p align="center">
+  <img src="docs/screenshot-dirty-data.png" alt="Dirty Data Detection" width="700">
+</p>
+
 ## How It Works
 
 ```

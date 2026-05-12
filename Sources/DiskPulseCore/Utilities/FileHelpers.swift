@@ -30,11 +30,6 @@ public struct FileHelpers: Sendable {
         )
 
         while let fileURL = enumerator?.nextObject() as? URL {
-            if shouldSkipPath(fileURL) {
-                enumerator?.skipDescendants()
-                continue
-            }
-
             if isDirectory(fileURL) {
                 continue
             }

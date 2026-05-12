@@ -76,13 +76,13 @@ public class RuleLibrary: ObservableObject {
                 cleanupType: .trash
             ),
 
-            // MARK: - 包管理器缓存
+            // MARK: - 包管理器缓存（谨慎：删除后需重新下载依赖）
             DirtyRule(
                 id: "homebrew-cache",
                 name: "Homebrew 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "Homebrew 下载的软件包缓存，可安全删除",
+                safety: .cautious,
+                description: "Homebrew 下载的软件包缓存。删除后下次安装/升级时需重新下载",
                 paths: ["~/Library/Caches/Homebrew/"],
                 cleanupType: .trash
             ),
@@ -90,8 +90,8 @@ public class RuleLibrary: ObservableObject {
                 id: "npm-cache",
                 name: "npm 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "Node.js npm 包管理器缓存",
+                safety: .cautious,
+                description: "npm 包管理器缓存。删除后下次 npm install 需重新从网络下载",
                 paths: ["~/.npm/"],
                 cleanupType: .trash
             ),
@@ -99,8 +99,8 @@ public class RuleLibrary: ObservableObject {
                 id: "yarn-cache",
                 name: "Yarn 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "Node.js Yarn 包管理器缓存",
+                safety: .cautious,
+                description: "Yarn 包管理器缓存。删除后下次安装需重新下载",
                 paths: ["~/.yarn/cache/"],
                 cleanupType: .trash
             ),
@@ -108,8 +108,8 @@ public class RuleLibrary: ObservableObject {
                 id: "pnpm-cache",
                 name: "pnpm 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "Node.js pnpm 包管理器缓存",
+                safety: .cautious,
+                description: "pnpm 包管理器缓存。删除后项目依赖需重新下载",
                 paths: ["~/.pnpm-store/", "~/Library/pnpm/store/"],
                 cleanupType: .trash
             ),
@@ -117,8 +117,8 @@ public class RuleLibrary: ObservableObject {
                 id: "cocoapods-cache",
                 name: "CocoaPods 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "iOS CocoaPods 依赖缓存",
+                safety: .cautious,
+                description: "CocoaPods 依赖缓存。删除后下次 pod install 需重新下载",
                 paths: ["~/Library/Caches/CocoaPods/"],
                 cleanupType: .trash
             ),
@@ -126,8 +126,8 @@ public class RuleLibrary: ObservableObject {
                 id: "cargo-cache",
                 name: "Cargo 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "Rust Cargo 依赖缓存",
+                safety: .cautious,
+                description: "Rust Cargo 依赖缓存。删除后下次 cargo build 需重新下载和编译",
                 paths: ["~/.cargo/registry/", "~/.cargo/git/"],
                 cleanupType: .trash
             ),
@@ -135,8 +135,8 @@ public class RuleLibrary: ObservableObject {
                 id: "pip-cache",
                 name: "pip 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "Python pip 包缓存",
+                safety: .cautious,
+                description: "Python pip 包缓存。删除后下次 pip install 需重新下载",
                 paths: ["~/.cache/pip/"],
                 cleanupType: .trash
             ),
@@ -144,8 +144,8 @@ public class RuleLibrary: ObservableObject {
                 id: "gradle-cache",
                 name: "Gradle 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "Java Gradle 构建缓存",
+                safety: .cautious,
+                description: "Java Gradle 构建缓存。删除后下次构建需重新下载依赖",
                 paths: ["~/.gradle/caches/"],
                 cleanupType: .trash
             ),
@@ -153,8 +153,8 @@ public class RuleLibrary: ObservableObject {
                 id: "maven-cache",
                 name: "Maven 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "Java Maven 依赖缓存",
+                safety: .cautious,
+                description: "Java Maven 依赖缓存（~/.m2/repository）。删除后所有 Maven 项目需重新下载依赖",
                 paths: ["~/.m2/repository/"],
                 cleanupType: .trash
             ),
@@ -162,8 +162,8 @@ public class RuleLibrary: ObservableObject {
                 id: "go-mod-cache",
                 name: "Go Modules 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "Go 语言模块依赖缓存",
+                safety: .cautious,
+                description: "Go 模块依赖缓存。删除后下次 go build 需重新下载",
                 paths: ["~/go/pkg/mod/"],
                 cleanupType: .trash
             ),
@@ -171,8 +171,8 @@ public class RuleLibrary: ObservableObject {
                 id: "composer-cache",
                 name: "Composer 缓存",
                 category: .packageCache,
-                safety: .safe,
-                description: "PHP Composer 依赖缓存",
+                safety: .cautious,
+                description: "PHP Composer 依赖缓存。删除后下次 composer install 需重新下载",
                 paths: ["~/.composer/cache/"],
                 cleanupType: .trash
             ),
@@ -203,7 +203,7 @@ public class RuleLibrary: ObservableObject {
                 safety: .safe,
                 description: "Python 字节码缓存文件",
                 paths: ["__pycache__/"],
-                cleanupType: .delete
+                cleanupType: .trash
             ),
             DirtyRule(
                 id: "swift-build",
@@ -281,7 +281,7 @@ public class RuleLibrary: ObservableObject {
                 safety: .cautious,
                 description: "下载目录中的 .DS_Store 和临时文件",
                 paths: ["~/Downloads/.DS_Store"],
-                cleanupType: .delete
+                cleanupType: .trash
             ),
             DirtyRule(
                 id: "ds-store",
@@ -290,7 +290,7 @@ public class RuleLibrary: ObservableObject {
                 safety: .safe,
                 description: "macOS 文件夹元数据文件",
                 paths: [".DS_Store"],
-                cleanupType: .delete
+                cleanupType: .trash
             ),
 
             // MARK: - 应用残留

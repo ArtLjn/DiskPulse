@@ -158,6 +158,7 @@ struct MainView: View {
 
             // 阶段2：脏数据检测
             scanProgressText = "检测脏数据..."
+            scannerVM.state = .scanning(currentPath: "脏数据检测中...", progress: 0.4)
             await dirtyDataVM.detect(from: [])
 
             // 刷新概览数据（从 DirtyDetector 读取已检测的结果）
@@ -165,9 +166,11 @@ struct MainView: View {
 
             // 阶段3：重复文件检测
             scanProgressText = "检测重复文件..."
+            scannerVM.state = .scanning(currentPath: "重复文件检测中...", progress: 0.7)
             await duplicateVM.detect(from: [])
 
             // 刷新目录空间（缓存）
+            scannerVM.state = .scanning(currentPath: "计算目录大小...", progress: 0.9)
             await DirectoryCache.shared.refresh()
 
             scanProgressText = ""
